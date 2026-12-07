@@ -495,14 +495,14 @@ version: 2
 
 checks:
   - name: all_models_have_descriptions
-    description: "このプロジェクトの有効なモデルに description が設定されていない場合に警告します。"
+    description: "このプロジェクトの有効なモデルに description が設定されていない場合にエラーにします。"
     config:
-      severity: warn
+      severity: error
 
   - name: all_columns_have_descriptions
-    description: "このプロジェクトの有効なモデルに、description が設定されていないカラムがある場合に警告します。"
+    description: "このプロジェクトの有効なモデルに、description が設定されていないカラムがある場合にエラーにします。"
     config:
-      severity: warn
+      severity: error
 ```
 
 #### 5. チェックの実行
@@ -511,7 +511,7 @@ checks:
 dbt check
 ```
 
-クエリが 0 行を返せば成功、1 行以上返せば検出です。`severity: warn` なので、検出されても警告が表示されるだけで実行は止まりません。
+クエリが 0 行を返せば成功、1 行以上返せば検出です。`severity: error` なので、検出されると `dbt check` が失敗し、`dbt build` もモデルを作成する前に停止します。
 
 ---
 
