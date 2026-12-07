@@ -304,25 +304,6 @@ models:
                 field: customer_id
 ```
 
-### Singularテスト：`tests/assert_first_order_date_before_most_recent.sql` を新規作成
-
-```sql
-with customer_order_dates as (
-    select
-        customer_id,
-        first_order_date,
-        most_recent_order_date
-    from {{ ref('customers') }}
-)
-
-select
-    customer_id,
-    first_order_date,
-    most_recent_order_date
-from customer_order_dates
-where first_order_date > most_recent_order_date
-```
-
 ### テスト実行コマンド
 
 ```text
@@ -333,12 +314,6 @@ dbt test
 
 ```text
 dbt test --select customers
-```
-
-特定のSingularテストのみ実行：
-
-```text
-dbt test --select assert_first_order_date_before_most_recent
 ```
 
 ### Unitテスト：`models/schema.yml` に追記
@@ -360,12 +335,12 @@ unit_tests:
     expect:
       rows:
         - {
-            customer_id: , -- TODO
-            first_name: , -- TODO
-            last_name: , -- TODO
-            first_order_date: "", -- TODO
-            most_recent_order_date: "", -- TODO
-            number_of_orders: -- TODO
+            customer_id: , # TODO
+            first_name: , # TODO
+            last_name: , # TODO
+            first_order_date: "", # TODO
+            most_recent_order_date: "", # TODO
+            number_of_orders: # TODO
           }
           
   - name: test_customers_defaults_to_zero_orders_when_no_orders_exist
@@ -379,12 +354,12 @@ unit_tests:
     expect:
       rows:
         - {
-            customer_id: , -- TODO
-            first_name: "", -- TODO
-            last_name: "", -- TODO
-            first_order_date: , -- TODO
-            most_recent_order_date: , -- TODO
-            number_of_orders: -- TODO
+            customer_id: , # TODO
+            first_name: "", # TODO
+            last_name: "", # TODO
+            first_order_date: , # TODO
+            most_recent_order_date: , # TODO
+            number_of_orders: # TODO
           }
 ```
 
@@ -392,6 +367,31 @@ Unitテストのみ実行：
 
 ```text
 dbt test --select "test_type:unit"
+```
+
+### Singularテスト（任意）：`tests/assert_first_order_date_before_most_recent.sql` を新規作成
+
+```sql
+with customer_order_dates as (
+    select
+        customer_id,
+        first_order_date,
+        most_recent_order_date
+    from {{ ref('customers') }}
+)
+
+select
+    customer_id,
+    first_order_date,
+    most_recent_order_date
+from customer_order_dates
+where first_order_date > most_recent_order_date
+```
+
+特定のSingularテストのみ実行：
+
+```text
+dbt test --select assert_first_order_date_before_most_recent
 ```
 
 ---
@@ -428,7 +428,7 @@ models:
         description: 顧客の累計注文件数。注文がない場合は0
 ```
 
-### ドキュメント生成コマンド
+### プレビュー用ドキュメントの生成コマンド
 
 ```text
 dbt compile --write-catalog
