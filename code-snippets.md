@@ -30,7 +30,7 @@ select * from raw.jaffle_shop.customers
 select * from raw.jaffle_shop.orders
 ```
 
-### 決済テーブル（任意）
+### （任意）決済テーブル
 
 ```sql
 select * from raw.stripe.payment
@@ -110,7 +110,7 @@ dbt run
 
 ## <a id="step-9"></a>Step 9: マテリアライゼーション方式の変更
 
-### 方法A: `dbt_project.yml` で一括設定（任意）
+### （任意）方法A: `dbt_project.yml` で一括設定
 試行後に、+materializedの行のコメントアウトかviewに書き換える
 `dbt_project.yml` の末尾に追記：
 
@@ -369,7 +369,7 @@ Unitテストのみ実行：
 dbt test --select "test_type:unit"
 ```
 
-### Singularテスト（任意）：`tests/assert_first_order_date_before_most_recent.sql` を新規作成
+### （任意）Singularテスト：`tests/assert_first_order_date_before_most_recent.sql` を新規作成
 
 ```sql
 with customer_order_dates as (
@@ -398,7 +398,7 @@ dbt test --select assert_first_order_date_before_most_recent
 
 ## <a id="step-14"></a>Step 14: ドキュメント追加とカタログプレビュー
 
-### `models/schema.yml` に日本語の説明を追記
+### `models/schema.yml` の `customers` モデルに関するブロックを上書き
 
 ```yaml
 version: 2
@@ -428,7 +428,7 @@ models:
         description: 顧客の累計注文件数。注文がない場合は0
 ```
 
-### プレビュー用ドキュメントの生成コマンド
+### （任意）プレビュー用ドキュメントの生成コマンド
 
 ```text
 dbt compile --write-catalog
@@ -440,7 +440,7 @@ dbt compile --write-catalog
 dbt run --write-catalog
 ```
 
-### ドキュメントのチェック（任意）
+### （任意）ドキュメントのチェック
 
 `description` の書き漏れを `dbt check` で検出します（チェックは dbt v2 の機能です）。チェックの定義は、リポジトリの `checks/` ディレクトリにあらかじめ用意されています。
 
