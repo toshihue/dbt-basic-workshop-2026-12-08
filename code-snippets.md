@@ -453,9 +453,9 @@ info_schema:
   version: 1
 ```
 
-#### 2. `checks/public_models_have_descriptions.sql` を新規作成
+#### 2. `checks/all_models_have_descriptions.sql` を新規作成
 
-public モデルに description があること：
+全モデルに description があること：
 
 ```sql
 select
@@ -466,7 +466,6 @@ where enabled
         select project_name
         from {{ info_schema('project') }}
     )
-    and access = 'public'
     and trim(coalesce(description, '')) = ''
 ```
 
@@ -495,8 +494,8 @@ where m.enabled
 version: 2
 
 checks:
-  - name: public_models_have_descriptions
-    description: "このプロジェクトの有効な public モデルに description が設定されていない場合に警告します。"
+  - name: all_models_have_descriptions
+    description: "このプロジェクトの有効なモデルに description が設定されていない場合に警告します。"
     config:
       severity: warn
 
