@@ -442,70 +442,9 @@ dbt run --write-catalog
 
 ### ドキュメントのチェック（任意）
 
-`description` の書き漏れを `dbt check` で検出します（チェックは dbt v2 の機能です）。
+`description` の書き漏れを `dbt check` で検出します（チェックは dbt v2 の機能です）。チェックの定義は、リポジトリの `checks/` ディレクトリにあらかじめ用意されています。
 
-#### 1. `dbt_project.yml` に `info_schema` のバージョンを宣言
-
-`info_schema.version` は、`{{ info_schema() }}` マクロが参照する情報スキーマのバージョンを固定します。現在利用できるのは `1` のみです。
-
-```yaml
-info_schema:
-  version: 1
-```
-
-#### 2. `checks/all_models_have_descriptions.sql` を新規作成
-
-全モデルに description があること：
-
-```sql
-select
-    unique_id
-from {{ info_schema('models') }}
-where enabled
-    and package_name = (
-        select project_name
-        from {{ info_schema('project') }}
-    )
-    and trim(coalesce(description, '')) = ''
-```
-
-#### 3. `checks/all_columns_have_descriptions.sql` を新規作成
-
-全モデルのカラムに description があること：
-
-```sql
-select
-    m.unique_id,
-    c.column_name
-from {{ info_schema('models') }} as m
-inner join {{ info_schema('node_columns') }} as c
-    on m.unique_id = c.node_unique_id
-where m.enabled
-    and m.package_name = (
-        select project_name
-        from {{ info_schema('project') }}
-    )
-    and trim(coalesce(c.description, '')) = ''
-```
-
-#### 4. `checks/_checks.yml` を新規作成
-
-```yaml
-version: 2
-
-checks:
-  - name: all_models_have_descriptions
-    description: "このプロジェクトの有効なモデルに description が設定されていない場合にエラーにします。"
-    config:
-      severity: error
-
-  - name: all_columns_have_descriptions
-    description: "このプロジェクトの有効なモデルに、description が設定されていないカラムがある場合にエラーにします。"
-    config:
-      severity: error
-```
-
-#### 5. チェックの実行
+#### チェックの実行
 
 ```text
 dbt check
