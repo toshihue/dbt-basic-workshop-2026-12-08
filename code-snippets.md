@@ -12,7 +12,7 @@
 - [Step 12: ソースの定義と source() 関数](#step-12)
 - [Step 13: 3種類のデータテストの追加と実行](#step-13)
 - [Step 14: ドキュメント追加とカタログプレビュー](#step-14)
-- [Step 18: dbt Developer Agentの体験](#step-18)
+- [Step 18: dbt Wizardの体験](#step-18)
 
 ---
 
@@ -442,7 +442,7 @@ dbt run --write-catalog
 
 ---
 
-## <a id="step-18"></a>Step 18: dbt Developer Agentの体験
+## <a id="step-18"></a>Step 18: dbt Wizardの体験
 
 ### プロンプト例
 
