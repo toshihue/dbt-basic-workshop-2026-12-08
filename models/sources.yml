@@ -1,0 +1,19 @@
+sources:
+  - name: jaffle_shop
+    database: raw
+    schema: jaffle_shop
+    tables:
+      - name: customers
+        description: "aaa"
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+      - name: orders
+        description: "aaa"
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
