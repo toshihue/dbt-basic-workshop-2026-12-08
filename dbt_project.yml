@@ -43,3 +43,6 @@ models:
 
 info_schema:
   version: 1
+
+flags:
+  manage_state: false
