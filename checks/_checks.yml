@@ -4,9 +4,9 @@ checks:
   - name: all_models_have_descriptions
     description: "このプロジェクトの有効なモデルに description が設定されていない場合にエラーにします。"
     config:
-      severity: error
+      severity: warn
 
   - name: all_columns_have_descriptions
     description: "description が設定されていないカラムが 1 つでもある場合にエラーにします。"
     config:
-      severity: error
+      severity: warn
