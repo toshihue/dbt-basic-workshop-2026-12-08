@@ -444,13 +444,50 @@ dbt run --write-catalog
 
 `description` の書き漏れを `dbt check` で検出します（チェックは dbt v2 の機能です）。チェックの定義は、リポジトリの `checks/` ディレクトリにあらかじめ用意されています。
 
+#### dbt check のチェック対象
+
+| チェック名 | 検出する内容 |
+|---|---|
+| `all_models_have_descriptions` | `description` が未設定（NULL・空文字・空白のみ）のモデル |
+| `all_columns_have_descriptions` | `description` が未設定のカラム（`schema.yml` に書かれているカラムが対象） |
+
+- どちらも、このプロジェクト自身の有効なモデルだけが対象です（パッケージのモデルは対象外）。
+- どちらも `severity: error` です。検出されると `dbt check` が失敗し、`dbt build` もモデルを作成する前に停止します。
+- `schema.yml` に書かれていないカラムは `all_columns_have_descriptions` の対象外です。
+
+#### 関連ファイル
+
+| ファイル | 役割 |
+|---|---|
+| `dbt_project.yml` | `info_schema: version: 1` を宣言（チェックで `info_schema()` マクロを使うために必要） |
+| `checks/_checks.yml` | チェックの説明（`description`）と `severity` の設定 |
+| `checks/all_models_have_descriptions.sql` | モデルの `description` を検査する SQL |
+| `checks/all_columns_have_descriptions.sql` | カラムの `description` を検査する SQL |
+| `models/schema.yml` | モデルとカラムの `description` を書く場所（チェックされる側） |
+
 #### チェックの実行
 
 ```text
 dbt check
 ```
 
-クエリが 0 行を返せば成功、1 行以上返せば検出です。`severity: error` なので、検出されると `dbt check` が失敗し、`dbt build` もモデルを作成する前に停止します。
+クエリが 0 行を返せば成功、1 行以上返せば検出です。
+
+#### わざと失敗させてみる
+
+次のいずれかを試し、`dbt check` を実行します。
+
+- **カラムの description を消す**：`models/schema.yml` の `customers` モデルで、`number_of_orders` の `description:` の行を削除します。
+
+  ```text
+  [error] [CheckFailed (dbt1650)]: check 'all_columns_have_descriptions' failed with 1 violation(s)
+  model.jaffle_shop.customers ┆ number_of_orders
+  ```
+
+- **モデルの description を消す**：`models/schema.yml` の `customers` モデルの、モデル直下の `description:` の行を削除します。`all_models_have_descriptions` が失敗します。
+- **description のないモデルを追加する**：`models/no_desc_test.sql` を新規作成し、`select 1 as id` と書きます。`all_models_have_descriptions` が失敗し、`model.jaffle_shop.no_desc_test` が表示されます。
+
+確認が終わったら、削除した `description:` の行を元に戻す（または `models/no_desc_test.sql` を削除する）と、再び成功します。
 
 ---
 
